@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintMaster | Mini Online Printing Service</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Print<span>Master</span></div>
+            <p class="subtitle">Fast, Reliable, Professional Printing</p>
+        </header>
+
+        <main>
+            <section class="upload-section card">
+                <h2>1. Upload Your PDF</h2>
+                <div class="file-input-wrapper">
+                    <input type="file" id="pdfFile" accept="application/pdf">
+                    <label for="pdfFile" id="dropArea">
+                        <div class="icon">📄</div>
+                        <span id="fileNameDisplay">Choose a file or drag it here</span>
+                        <div class="file-size" id="fileSizeDisplay"></div>
+                    </label>
+                </div>
+                <div class="status-badge" id="pageCountBadge" style="display: none;">
+                    Detected: <span id="pageCount">0</span> Pages
+                </div>
+            </section>
+
+            <section class="options-section card">
+                <h2>2. Print Options</h2>
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="printType">Print Type</label>
+                        <select id="printType">
+                            <option value="bw">Black & White (₹2 / page)</option>
+                            <option value="color">Full Color (₹5 / page)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="copies">Number of Copies</label>
+                        <input type="number" id="copies" min="1" value="1">
+                    </div>
+                </div>
+            </section>
+
+            <section class="summary-section card">
+                <div class="price-container">
+                    <span class="label">Total Price:</span>
+                    <span class="amount" id="totalPrice">₹0</span>
+                </div>
+                <button id="placeOrderBtn" disabled>Place Your Order</button>
+            </section>
+
+            <section class="orders-section card">
+                <h2>Recent Orders</h2>
+                <div class="table-container">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>File Name</th>
+                                <th>Pages</th>
+                                <th>Type</th>
+                                <th>Copies</th>
+                                <th>Price</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            &copy; 2026 PrintMaster Services. All rights reserved.
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
